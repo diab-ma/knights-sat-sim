@@ -5,8 +5,26 @@ import {
   render,
   screen,
 } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
+
+vi.mock("@uiw/react-codemirror", () => ({
+  default: ({
+    value,
+    onChange,
+    "aria-label": ariaLabel,
+  }: {
+    value: string;
+    onChange: (value: string) => void;
+    "aria-label": string;
+  }) => (
+    <textarea
+      aria-label={ariaLabel}
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+    />
+  ),
+}));
 
 afterEach(cleanup);
 
@@ -107,5 +125,23 @@ describe("workstation", () => {
     expect(screen.getByRole("status")).toHaveTextContent(
       "No Workspace was changed.",
     );
+  });
+
+  it("keeps the Workspace editor draft when switching tabs", async () => {
+    window.history.replaceState(null, "", "/challenges/hello-satellite");
+    render(<App />);
+
+    fireEvent.click(await screen.findByRole("tab", { name: "Editor" }));
+    const editor = await screen.findByRole("textbox", {
+      name: "Python script",
+    });
+    fireEvent.change(editor, { target: { value: "print('kept')" } });
+    fireEvent.click(screen.getByRole("tab", { name: "Notes" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Editor" }));
+
+    expect(screen.getByRole("textbox", { name: "Python script" })).toHaveValue(
+      "print('kept')",
+    );
+    expect(screen.getByText("Unsaved")).toBeInTheDocument();
   });
 });

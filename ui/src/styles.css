@@ -304,6 +304,38 @@
 .workspace-empty p {
   max-width: 320px;
 }
+.workspace-editor {
+  padding: 16px 24px;
+}
+.workspace-editor-note {
+  color: var(--secondary-text);
+}
+.python-editor {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+.python-editor-label {
+  font-weight: 600;
+}
+.python-editor .cm-editor {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+}
+.python-editor .cm-editor.cm-focused {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.python-editor-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.python-editor-note {
+  color: var(--secondary-text);
+}
 .session-details {
   padding: 20px 24px;
   border-top: 1px solid var(--border);

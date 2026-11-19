@@ -122,11 +122,11 @@ export default function ComponentExamples() {
             <TabsTrigger value="usage">Usage</TabsTrigger>
             <TabsTrigger value="keyboard">Keyboard</TabsTrigger>
           </TabsList>
-          <TabsContent value="usage">
+          <TabsContent value="usage" keepMounted>
             Keep temporary panel state local. Use keepMounted for panels
             containing drafts.
           </TabsContent>
-          <TabsContent value="keyboard">
+          <TabsContent value="keyboard" keepMounted>
             Use arrow keys to focus a tab, Enter or Space to select it, then Tab
             to enter the panel.
           </TabsContent>
