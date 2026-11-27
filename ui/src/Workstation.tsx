@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import TerminalPanel from "@/features/terminal/TerminalPanel";
 
 const CodeEditor = lazy(() => import("@/CodeEditor"));
 
@@ -186,14 +187,12 @@ export function Workstation() {
                 Notes
               </TabsTrigger>
             </TabsList>
-            <TabsContent value="terminal" keepMounted>
-              <div className="workspace-empty">
-                <Terminal aria-hidden="true" />
-                <h3>Terminal not connected</h3>
-                <p>
-                  No terminal session is running. Terminal access will be available once a session starts.
-                </p>
-              </div>
+            <TabsContent
+              value="terminal"
+              keepMounted
+              className="terminal-workspace"
+            >
+              <TerminalPanel />
             </TabsContent>
             <TabsContent value="editor" keepMounted>
               <div className="workspace-editor">
