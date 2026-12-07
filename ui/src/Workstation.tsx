@@ -1,3 +1,4 @@
+import { lazy, Suspense, useState } from "react";
 import { Link, NavLink, Outlet, useParams } from "react-router";
 import { ResetProgress } from "@/ResetProgress";
 import {
@@ -13,6 +14,8 @@ import {
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import TerminalPanel from "@/features/terminal/TerminalPanel";
+
+const CodeEditor = lazy(() => import("@/CodeEditor"));
 
 // Briefing previews only. KSAT-9 replaces these with the server catalogue;
 // availability and completion must never be inferred from this list.
@@ -97,6 +100,8 @@ export function NotFound() {
 // Route content is viewed content only; runtime, drafts and live tools belong
 // to this persistent shell and must use the authoritative active Attempt.
 export function Workstation() {
+  const [savedScript, setSavedScript] = useState<string | null>(null);
+
   return (
     <div className="app-frame">
       <a className="skip-link" href="#main-content">
@@ -190,10 +195,25 @@ export function Workstation() {
               <TerminalPanel />
             </TabsContent>
             <TabsContent value="editor" keepMounted>
-              <div className="workspace-empty">
-                <FileCode aria-hidden="true" />
-                <h3>No file open</h3>
-                <p>The editor will share saved files with the terminal.</p>
+              <div className="workspace-editor">
+                <Suspense
+                  fallback={
+                    <p className="workspace-editor-note">
+                      Loading Python editor…
+                    </p>
+                  }
+                >
+                  <CodeEditor
+                    initialValue={'print("Hello, satellite!")\n'}
+                    onSave={(value) => setSavedScript(value)}
+                  />
+                </Suspense>
+                {savedScript !== null && (
+                  <p role="status">
+                    The local save handler received your script; no file was
+                    written.
+                  </p>
+                )}
               </div>
             </TabsContent>
             <TabsContent value="notes" keepMounted>
