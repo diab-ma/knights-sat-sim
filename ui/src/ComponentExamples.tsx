@@ -36,9 +36,19 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import StationSetupForm, {
+  type StationSetupValues,
+} from "@/features/station/StationSetupForm";
 import TerminalPanel from "@/features/terminal/TerminalPanel";
 
 export default function ComponentExamples() {
+  const [stationSetup, setStationSetup] = useState<StationSetupValues>({
+    satelliteId: "KNIGHTSAT",
+    passStartUtc: "2026-09-21T18:00:00Z",
+    receiveFrequencyHz: 145800000,
+    receiveMode: "FM",
+    trackingEnabled: false,
+  });
   const [name, setName] = useState("");
   const [error, setError] = useState(false);
   const [message, setMessage] = useState("Nothing submitted.");
@@ -54,6 +64,14 @@ export default function ComponentExamples() {
       <section className="space-y-4">
         <h2>Terminal</h2>
         <TerminalPanel />
+      </section>
+      <section className="space-y-4">
+        <h2>Station setup</h2>
+        <StationSetupForm
+          value={stationSetup}
+          onChange={setStationSetup}
+          onCheck={() => {}}
+        />
       </section>
       <section className="space-y-4">
         <h2>Button, Input, Label and Select</h2>
